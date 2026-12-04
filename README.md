@@ -1,6 +1,6 @@
- <div align="center">
+<div align="center">
 
-<img src="LinuxToolUninstaller/assets/logo.png" alt="Linux Tool Uninstaller Logo" width="200">
+<img src="LinuxToolUninstaller/assets/logo.png" alt="Linux Tool Uninstaller Logo" width="180">
 
 # Linux Tool Uninstaller
 
@@ -8,169 +8,156 @@
 
 **Detect • Analyze • Uninstall • Clean • Protect**
 
-[![Version](https://img.shields.io/badge/Version-5.0-blue?style=for-the-badge)](https://github.com/silent-days/Linux-Tool-Uninstaller)
+[![Version](https://img.shields.io/badge/Version-5.0-blue?style=for-the-badge)](https://github.com/ethical-tool/LinuxToolUninstaller)
 [![Platform](https://img.shields.io/badge/Platform-Kali%20%7C%20Debian-orange?style=for-the-badge)](https://www.kali.org/)
-[![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3-blue?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 
-**A powerful GUI-based Linux uninstaller designed to detect user-installed applications, remove unwanted tools, clean leftover files, and protect essential system packages.**
+**A GUI-based Linux utility for finding user-installed applications and tools, removing unwanted software, and cleaning eligible leftovers while helping protect essential Kali Linux and Debian packages.**
 
 </div>
 
 ---
 
-## Overview
+## About
 
-**Linux Tool Uninstaller** is an advanced desktop utility built for Linux users who want better control over installed applications and tools.
+**Linux Tool Uninstaller** is a desktop utility developed by **Ethical Security**. It helps Linux users review applications and tools installed from different sources and manage their removal from one graphical interface.
 
-Featuring a modern Ivory Edition interface, it scans multiple installation sources, identifies custom-installed tools, removes unwanted applications, and detects leftover files after uninstallation.
+The application can detect software from package managers and other installation locations, identify protected distribution packages, and scan for eligible leftover files after an uninstall operation.
 
-Its built-in protection system helps prevent the removal of Kali Linux and Debian distribution packages.
+## Features
 
-## Key Features
+- **Multi-source detection:** Checks APT packages, desktop applications, Flatpak, Snap, PIP/PIPX, NPM, GEM, Cargo, Go, AppImages, `/opt` programs, and Git-cloned tools.
+- **Graphical interface:** Browse detected applications and tools in one place.
+- **Custom tool detection:** Includes a filter for custom GitHub tools.
+- **Protected packages:** Identifies Kali/Debian repository packages and marks protected entries.
+- **Deep Scan:** Searches for eligible leftover configuration, cache, and launcher files.
+- **Full Remove:** Offers automatic leftover scanning after supported removal operations.
+- **Application icons:** Displays available application icons in the interface.
+- **Search and filters:** Find tools by name, source, size, or protection status.
+- **APT safety checks:** Simulates package removal before carrying out the operation.
+- **Diagnostics:** Provides a built-in dependency and environment check.
 
-- **Deep Detection:** Detect applications and tools installed through APT, Flatpak, Snap, PIP, PIPX, NPM, GEM, Cargo, Go, AppImage, and GitHub repositories.
-- **Smart Uninstaller:** Identify and remove user-installed applications and third-party tools.
-- **Protected System Packages:** Protect Kali Linux and Debian repository packages from accidental removal.
-- **Deep Scan Engine:** Find leftover configurations, caches, launchers, and related files.
-- **Full Remove:** Automatically scan and clean eligible leftovers after uninstallation.
-- **Real Application Icons:** Display application icons for easier identification.
-- **Modern GUI:** Clean, lightweight Ivory Edition interface.
-- **Advanced Filtering:** Quickly filter applications by installation source and protection status.
-- **Package Safety:** Simulate APT removal operations before executing them.
-- **Diagnostics:** Built-in system and dependency checking.
+## Screenshots
+
+The application assets are stored in the repository. You can add screenshots here as the project develops.
+
+## Requirements
+
+- Kali Linux or another compatible Debian-based distribution
+- Python 3
+- `python3-tk`
+- Root privileges for system-level installation and package removal
+
+Some detection features depend on the relevant package managers and utilities being available on the system.
 
 ## Installation
 
-### 1. Clone Repository
+### 1. Clone the repository
 
 ```bash
-git clone https://github.com/silent-days/Linux-Tool-Uninstaller.git
+git clone https://github.com/ethical-tool/LinuxToolUninstaller.git
 ```
 
-### 2. Enter Project Directory
+### 2. Open the application directory
 
 ```bash
-cd Linux-Tool-Uninstaller/LinuxToolUninstaller
+cd LinuxToolUninstaller/LinuxToolUninstaller
 ```
 
-### 3. Install Dependencies
-
-```bash
-sudo apt update
-sudo apt install -y python3 python3-tk
-```
-
-### 4. Install Linux Tool Uninstaller
+### 3. Install
 
 ```bash
 sudo sh install.sh
 ```
 
-### 5. Launch Application
+The installer places the application in `/opt/linux-tool-uninstaller` and creates the `linux-tool-uninstaller` command.
+
+### 4. Launch
 
 ```bash
 linux-tool-uninstaller
 ```
 
----
+## Run Without Installing
 
-## Run Without Installation
-
-You can also launch the application directly without installing it system-wide.
+From the application directory:
 
 ```bash
-cd LinuxToolUninstaller
+cd LinuxToolUninstaller/LinuxToolUninstaller
 chmod +x run.sh
 ./run.sh
 ```
 
-**Note:** Root permissions may be required for package management and removal operations.
+Root permission may be requested for system-level package operations.
 
 ## Usage
 
 1. Launch Linux Tool Uninstaller.
-2. Allow the application to scan installed applications and tools.
-3. Browse detected applications in the main interface.
-4. Use filters to find specific tools.
-5. Select the application you want to remove.
-6. Review the removal confirmation.
-7. Enable **FULL REMOVE** to clean eligible leftovers automatically.
-8. Confirm the operation.
+2. Allow the application to scan available installation sources.
+3. Search or filter the detected entries.
+4. Review the selected tool and its protection status.
+5. Choose the required removal option and review the confirmation.
+6. Use **DEEP SCAN** to look for eligible leftovers, or enable **FULL REMOVE** where appropriate.
 
-You can also use **DEEP SCAN** to search for leftover files separately.
+**Important:** Review every removal confirmation carefully. Back up important data before removing software. No automated tool can guarantee protection on every customized Linux system.
 
-## Available Filters
+## Filters
 
-| Filter | Description |
+| Filter | Purpose |
 |---|---|
-| APPS | Desktop applications |
-| ALL | All detected entries |
-| APT PKGS | APT packages |
-| GITHUB-CUSTOM | Custom GitHub tools |
-| PIP-NPM-GEM | Python, Node.js and Ruby tools |
-| PROTECTED | Protected system packages |
-| > 100 MB | Large applications and packages |
+| `APPS` | Desktop applications |
+| `ALL` | All detected entries |
+| `APT PKGS` | APT packages |
+| `GITHUB-CUSTOM` | Custom GitHub tools |
+| `PIP-NPM-GEM` | Python, Node.js, and Ruby packages |
+| `PROTECTED` | Entries marked as protected |
+| `> 100 MB` | Large applications and packages |
 
 ## Keyboard Shortcuts
 
 | Shortcut | Action |
 |---|---|
-| `Ctrl + F` | Search applications |
+| `Ctrl + F` | Search |
 | `Ctrl + A` | Select all |
-| `F5` | Refresh application list |
-| `Right Click` | Open context menu |
+| `F5` | Refresh |
+| Right-click | Open context menu |
 
-## System Protection
+## Commands
 
-Linux Tool Uninstaller includes multiple safety mechanisms to help protect your operating system.
+| Command | Description |
+|---|---|
+| `linux-tool-uninstaller` | Launch the application |
+| `linux-tool-uninstaller --doctor` | Run diagnostics |
+| `sudo sh /opt/linux-tool-uninstaller/uninstall_me.sh` | Uninstall the application |
 
-- Protects Kali Linux and Debian repository packages.
-- Uses package repository origin detection.
-- Applies fail-safe protection when package origin cannot be verified.
-- Blocks critical system packages and protected package patterns.
-- Simulates APT removal before executing operations.
-- Aborts removal if essential packages are detected in the removal plan.
-- Avoids global `apt autoremove`.
-- Excludes dpkg-owned files from deep-scan deletion candidates.
+## Safety Design
 
-**Important:** Always review the selected applications and removal confirmation before proceeding. No automated uninstaller can guarantee protection against every possible system configuration.
+The project includes several safeguards intended to reduce the risk of removing essential system software:
 
-## Diagnostics
+- Kali/Debian repository packages are identified using package-origin information.
+- Unverified package origins are treated conservatively as protected.
+- Critical package names and patterns are blocked.
+- APT removal is simulated before execution.
+- The operation is aborted if the simulation indicates essential packages would be removed.
+- Global `apt autoremove` is not used.
+- Dpkg-owned files are excluded as deep-scan deletion candidates.
 
-Run the built-in diagnostic command to check application dependencies and system readiness.
-
-```bash
-linux-tool-uninstaller --doctor
-```
-
-## Uninstall Linux Tool Uninstaller
-
-To remove Linux Tool Uninstaller from your system:
-
-```bash
-sudo sh /opt/linux-tool-uninstaller/uninstall_me.sh
-```
-
-This removes the installed application, launcher, and desktop entry.
+These safeguards reduce risk but do not replace user review. Check the selected entries and confirmation details before proceeding.
 
 ## Project Structure
 
 ```text
-Linux-Tool-Uninstaller/
-│
-├── logo.png
+LinuxToolUninstaller/
 ├── LICENSE
 ├── README.md
-│
+├── logo.png
 └── LinuxToolUninstaller/
-    │
     ├── README.md
     ├── linux_tool_uninstaller.py
     ├── install.sh
     ├── run.sh
     ├── uninstall_me.sh
-    │
     └── assets/
         ├── logo.png
         ├── logo_small.png
@@ -179,37 +166,27 @@ Linux-Tool-Uninstaller/
 
 ## Technology Stack
 
-- **Python 3** – Core application logic
-- **Tkinter** – Graphical user interface
-- **APT / DPKG** – Debian package management
-- **Shell Script** – Installation and removal automation
-- **Linux System Utilities** – Application and package detection
+- **Python 3** — application logic
+- **Tkinter** — graphical user interface
+- **APT / DPKG** — Debian package management
+- **Shell scripting** — installation and removal workflow
 
 ## Compatibility
 
-Designed primarily for:
-
-- Kali Linux
-- Debian-based Linux distributions
-
-Some detection and removal features depend on the relevant package managers and utilities being installed.
+Designed primarily for **Kali Linux** and compatible **Debian-based distributions**. Feature availability may vary depending on the package managers and utilities installed on the system.
 
 ## License
 
-This project is licensed under the **MIT License**.
-
-See the [LICENSE](LICENSE) file for details.
+This project includes a `LICENSE` file. See that file for the applicable license terms.
 
 ---
 
 <div align="center">
 
-### Linux Tool Uninstaller
+## Developed by Ethical Security
 
-**Take Control of Your Linux System.**
+**Building practical tools for Linux and cybersecurity.**
 
-Built with ❤️ by **Silent Days**
-
-[GitHub Repository](https://github.com/silent-days/Linux-Tool-Uninstaller)
+[GitHub Organization](https://github.com/ethical-tool) · [Project Repository](https://github.com/ethical-tool/LinuxToolUninstaller)
 
 </div>
