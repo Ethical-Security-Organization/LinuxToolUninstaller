@@ -62,7 +62,7 @@ git clone https://github.com/ethical-tool/LinuxToolUninstaller.git
 ### 2. Open the application directory
 
 ```bash
-cd LinuxToolUninstaller/LinuxToolUninstaller
+cd LinuxToolUninstaller-main/LinuxToolUninstaller
 ```
 
 ### 3. Install
@@ -84,7 +84,7 @@ linux-tool-uninstaller
 From the application directory:
 
 ```bash
-cd LinuxToolUninstaller/LinuxToolUninstaller
+cd LinuxToolUninstaller-main/LinuxToolUninstaller
 chmod +x run.sh
 ./run.sh
 ```
@@ -148,7 +148,7 @@ These safeguards reduce risk but do not replace user review. Check the selected 
 ## Project Structure
 
 ```text
-LinuxToolUninstaller/
+LinuxToolUninstaller-main/
 ├── LICENSE
 ├── README.md
 ├── logo.png
